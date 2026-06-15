@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home — AuthApp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dashboard-body">
+
+  <nav class="navbar">
+    <div class="nav-brand">🔐 AuthApp</div>
+    <div class="nav-right">
+      <span class="nav-greeting" id="navGreeting">Hello, User!</span>
+      <button class="btn-logout" onclick="handleLogout()">
+        🚪 Logout
+      </button>
+    </div>
+  </nav>
+
+  <main class="home-main">
+
+    <div class="home-hero">
+      <div class="home-hero-icon">🏠</div>
+      <h1 class="home-title" id="homeTitle">Welcome to the Home Page!</h1>
+      <p class="home-subtitle">
+        You have successfully logged in.<br/>
+        This is your secured home page.
+      </p>
+      <div class="home-badge">
+        🔒 You are securely authenticated
+      </div>
+    </div>
+
+    <!-- Info Cards -->
+    <div class="home-cards">
+
+      <div class="home-card">
+        <div class="home-card-icon">👤</div>
+        <h3>Your Account</h3>
+        <p>Logged in as</p>
+        <p><strong id="homeUsername">User</strong></p>
+      </div>
+
+      <div class="home-card">
+        <div class="home-card-icon">📅</div>
+        <h3>Login Time</h3>
+        <p id="homeLoginTime">—</p>
+      </div>
+
+      <div class="home-card">
+        <div class="home-card-icon">✅</div>
+        <h3>Status</h3>
+        <p class="status-active">Active Session</p>
+      </div>
+
+    </div>
+
+    <div class="security-notice">
+      <span class="notice-icon">🔒</span>
+      <p>
+        This is a <strong>secured page</strong>. Only authenticated
+        users can access this page. You will be redirected to the
+        login page automatically if you are not logged in.
+      </p>
+    </div>
+
+  </main>
+
+  <footer class="home-footer">
+    <p>
+      🔐 AuthApp &nbsp;|&nbsp;
+      Oasis Infobyte Web Development Internship — Task 4
+    </p>
+  </footer>
+
+  <script src="auth.js"></script>
+
+  <script>
+    protectPage();
+
+    function loadHome() {
+
+      var session =
+        sessionStorage.getItem('authapp_session') ||
+        localStorage.getItem('authapp_session');
+
+      if (!session) { return; }
+
+      var user = JSON.parse(session);
+
+      var greet = document.getElementById('navGreeting');
+      if (greet) {
+        greet.textContent = 'Hello, ' + user.username + '! 👋';
+      }
+
+      var title = document.getElementById('homeTitle');
+      if (title) {
+        title.textContent = 'Welcome, ' + user.name + '! 👋';
+      }
+
+      // Cards
+      document.getElementById('homeUsername').textContent  = user.username;
+      document.getElementById('homeLoginTime').textContent = user.loginTime;
+    }
+
+    loadHome();
+  </script>
+
+</body>
+</html>

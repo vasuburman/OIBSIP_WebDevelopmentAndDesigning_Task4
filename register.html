@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register — AuthApp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="auth-wrapper">
+
+    <div class="auth-left">
+      <div class="brand">
+        <div class="brand-icon">🔐</div>
+        <h1 class="brand-name">AuthApp</h1>
+        <p class="brand-tagline">
+          Create your account.<br/>Join us today for free.
+        </p>
+      </div>
+      <div class="auth-left-footer">
+        Oasis Infobyte Internship — Task 4
+      </div>
+    </div>
+
+    <div class="auth-right">
+      <div class="form-card">
+
+        <div class="form-header">
+          <h2 class="form-title">Create Account ✨</h2>
+          <p class="form-subtitle">Fill in the details below</p>
+        </div>
+
+        <div id="registerAlert" class="alert hidden"></div>
+
+        <form id="registerForm" onsubmit="handleRegister(event)">
+
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🪪</span>
+              <input
+                type="text"
+                id="regName"
+                placeholder="Enter your full name"
+                autocomplete="off"
+              />
+            </div>
+            <p class="field-error" id="regNameErr"></p>
+          </div>
+
+          <!-- Username -->
+          <div class="form-group">
+            <label for="regUsername">Username</label>
+            <div class="input-wrapper">
+              <span class="input-icon">👤</span>
+              <input
+                type="text"
+                id="regUsername"
+                placeholder="Choose a username"
+                autocomplete="off"
+              />
+            </div>
+            <p class="field-error" id="regUsernameErr"></p>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <div class="input-wrapper">
+              <span class="input-icon">📧</span>
+              <input
+                type="email"
+                id="regEmail"
+                placeholder="Enter your email"
+                autocomplete="off"
+              />
+            </div>
+            <p class="field-error" id="regEmailErr"></p>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔑</span>
+              <input
+                type="password"
+                id="regPassword"
+                placeholder="Min 6 characters"
+              />
+              <button type="button" class="toggle-pass"
+                      onclick="togglePassword('regPassword', this)">
+                👁️
+              </button>
+            </div>
+            <div class="strength-bar-wrapper">
+              <div class="strength-bar" id="strengthBar"></div>
+            </div>
+            <p class="strength-label" id="strengthLabel"></p>
+            <p class="field-error" id="regPasswordErr"></p>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-group">
+            <label for="regConfirm">Confirm Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔒</span>
+              <input
+                type="password"
+                id="regConfirm"
+                placeholder="Re-enter your password"
+              />
+              <button type="button" class="toggle-pass"
+                      onclick="togglePassword('regConfirm', this)">
+                👁️
+              </button>
+            </div>
+            <p class="field-error" id="regConfirmErr"></p>
+          </div>
+
+          <div class="form-group">
+            <label class="remember-me">
+              <input type="checkbox" id="agreeTerms" />
+              I agree to the Terms and Conditions
+            </label>
+            <p class="field-error" id="agreeTermsErr"></p>
+          </div>
+
+          <button type="submit" class="btn-primary" id="registerBtn">
+            Create Account
+          </button>
+
+        </form>
+
+        <p class="switch-link">
+          Already have an account?
+          <a href="index.html">Sign in here</a>
+        </p>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+
+</body>
+</html>
